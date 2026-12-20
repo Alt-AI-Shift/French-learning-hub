@@ -41,6 +41,10 @@ Each tab is a self-contained `index.html` + page-specific JS/CSS (where needed),
 </script>
 ```
 
+## Repository
+
+GitHub: [github.com/alt-ai-shift/French-learning-hub](https://github.com/alt-ai-shift/French-learning-hub)
+
 ## Running locally
 
 No build step required — serve the repo root with any static file server, e.g.:
