@@ -62,6 +62,8 @@
     document.querySelectorAll('[data-genre]').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-genre') === genre);
     });
+    document.getElementById('lenSelect').value = String(length);
+    document.getElementById('genreSelect').value = genre;
   }
 
   function init() {
@@ -97,6 +99,8 @@
     document.querySelectorAll('[data-genre]').forEach(function (b) {
       b.addEventListener('click', function () { genre = b.getAttribute('data-genre'); show(); });
     });
+    document.getElementById('lenSelect').addEventListener('change', function () { length = +this.value; show(); });
+    document.getElementById('genreSelect').addEventListener('change', function () { genre = this.value; show(); });
     show();
   }
 
