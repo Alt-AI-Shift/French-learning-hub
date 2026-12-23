@@ -5,7 +5,7 @@
 <script id="theme-init">(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verbe du Jour — French Learning Hub</title>
-<link rel="stylesheet" href="../css/styles.css?v=5">
+<link rel="stylesheet" href="../css/styles.css?v=8">
 <link rel="stylesheet" href="../css/nav.css?v=2">
 <link rel="stylesheet" href="../css/translate.css">
 </head>
@@ -19,10 +19,8 @@
     </div>
     <div class="subtitle" id="subtitle">— chargement —</div>
 
-    <div class="row">
+    <div class="row controls-row">
       <input type="text" id="verbSearch" class="identify-input" placeholder="Rechercher un verbe… (ex. manger, to eat)" autocomplete="off">
-    </div>
-    <div class="row">
       <div class="seg" role="group" aria-label="Catégorie">
         <button class="cat-ALL active" data-cat="ALL">Aléatoire</button>
         <button class="cat-ER" data-cat="ER">-er</button>
@@ -31,16 +29,16 @@
         <button class="cat-OIR" data-cat="OIR">-oir</button>
         <button class="cat-PRONOM" data-cat="PRONOM">pronom.</button>
       </div>
-    </div>
-    <div class="row" id="dailyControls">
-      <div class="seg" role="group" aria-label="Mots par jour">
-        <button id="btn10" data-count="10">10 mots</button>
-        <button id="btn20" data-count="20">20 mots</button>
+      <div class="row" id="dailyControls">
+        <div class="seg" role="group" aria-label="Mots par jour">
+          <button id="btn10" data-count="10">10 mots</button>
+          <button id="btn20" data-count="20">20 mots</button>
+        </div>
+        <button class="shuffle-btn" id="shuffleBtn" aria-label="Mélanger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          Mélanger
+        </button>
       </div>
-      <button class="shuffle-btn" id="shuffleBtn" aria-label="Mélanger">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        Mélanger
-      </button>
     </div>
     <div class="verb-search-hint" id="searchHint" hidden>Tape au moins 2 lettres pour chercher.</div>
     <div class="legend"><span class="dot"></span> bordure = ne suit pas le patron régulier de son groupe</div>
@@ -48,15 +46,17 @@
   </header>
   <main>
     <div class="trap"><strong>Deux verbes à la suite</strong> — seul le premier est conjugué : je ne peux pas venir (pas « peux venir »).</div>
-    <div class="self-check">
-      <div class="q">« I want to sleep » / « You have to wait » / « She can come. »</div>
-      <button class="reveal-btn">Voir la réponse</button>
-      <div class="answer">Je veux dormir. · Tu dois attendre. · Elle peut venir.</div>
-    </div>
-    <div class="self-check">
-      <div class="q">Conjugue « s'amuser » entièrement, et traduis « They call each other. »</div>
-      <button class="reveal-btn">Voir la réponse</button>
-      <div class="answer">je m'amuse · tu t'amuses · il/elle/on s'amuse · nous nous amusons · vous vous amusez · ils/elles s'amusent — « Ils s'appellent. »</div>
+    <div class="q-grid q-fit">
+      <div class="self-check">
+        <div class="q">« I want to sleep » / « You have to wait » / « She can come. »</div>
+        <button class="reveal-btn">Voir la réponse</button>
+        <div class="answer">Je veux dormir. · Tu dois attendre. · Elle peut venir.</div>
+      </div>
+      <div class="self-check">
+        <div class="q">Conjugue « s'amuser » entièrement, et traduis « They call each other. »</div>
+        <button class="reveal-btn">Voir la réponse</button>
+        <div class="answer">je m'amuse · tu t'amuses · il/elle/on s'amuse · nous nous amusons · vous vous amusez · ils/elles s'amusent — « Ils s'appellent. »</div>
+      </div>
     </div>
     <div id="cards"></div>
   </main>
@@ -70,6 +70,7 @@
 <script src="js/data/verbs.js"></script>
 <script src="js/data/sentences.js"></script>
 <script src="js/data/pronominal.js"></script>
+<script src="../js/compact-controls.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
