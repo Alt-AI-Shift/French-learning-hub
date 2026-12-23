@@ -422,8 +422,6 @@
   @media (min-width:768px){
     #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start;}
     #cards .card{margin-bottom:0;}
-    #quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;align-items:start;}
-    #quiz .drill{margin:0;}
     .para-card{max-width:860px;margin:18px auto;padding:24px 28px;}
     .para-title{font-size:24px;}
     .para-text{font-size:19px;line-height:1.9;}
@@ -475,4 +473,30 @@
     .para-select{display:block;}
     .para-controls .shuffle-btn{flex:none;width:40px;height:40px;padding:0;justify-content:center;gap:0;font-size:0;}
     .para-controls .shuffle-btn svg{width:17px;height:17px;}
+  }
+
+  /* ---- Verb pages controls: one row, dropdowns on phones (js/compact-controls.js) ---- */
+  .row[hidden]{display:none;}
+  .controls-row > .clearable-wrap,.controls-row > .identify-input{flex:1 1 220px;}
+  .controls-row .identify-input{width:100%;}
+  .controls-row .row{margin-top:0;flex:0 1 auto;}
+  .controls-row .shuffle-btn{margin-left:0;}
+  @media (max-width:640px){
+    .controls-row{gap:6px;}
+    .controls-row .seg{display:none;}
+    .controls-row > .clearable-wrap,.controls-row > .identify-input{flex-basis:100%;}
+    .controls-row > .para-select{flex:1 1 0;}
+    .controls-row .row{flex:1.1 1 0;min-width:0;flex-wrap:nowrap;gap:6px;}
+    .controls-row .shuffle-btn{flex:none;width:40px;height:40px;padding:0;justify-content:center;gap:0;font-size:0;}
+    .controls-row .shuffle-btn svg{width:17px;height:17px;}
+  }
+
+  /* ---- Question grids: 1 to 4 columns depending on screen width ---- */
+  .q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:12px 0;}
+  .q-grid.q-fit{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));}
+  .q-grid > .drill,.q-grid > .self-check{margin:0;min-width:0;}
+  @media (min-width:700px){
+    .drill .prompt{font-size:16px;}
+    .drill-option{font-size:14px;}
+    .self-check .q{font-size:15.5px;}
   }
